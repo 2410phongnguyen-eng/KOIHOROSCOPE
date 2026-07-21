@@ -948,24 +948,17 @@ function computeBaTu(){
 showPage('home');
 </script>
 <script>
-// Danh sách các link được phép hiển thị
-const allowedLinks = [
-   
-];
+const blockedLink = "https://2410phongnguyen-eng.github.io/KOIHOROSCOPE/";
 
-// Duyệt tất cả thẻ <a>
-document.querySelectorAll("a").forEach(link => {
-    const href = link.href;
-
-    const allowed = allowedLinks.some(url => href.startsWith(url));
-
-    if (!allowed) {
-        // Xóa hoàn toàn khỏi trang
-        link.remove();
-
-        // Hoặc nếu chỉ muốn ẩn thì thay bằng:
-        // link.style.display = "none";
-    }
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("a").forEach(link => {
+        if (
+            link.href === blockedLink ||
+            link.href.startsWith(blockedLink)
+        ) {
+            link.remove(); // Xóa hoàn toàn khỏi trang
+        }
+    });
 });
 </script>
 </body>
