@@ -1,11 +1,10 @@
-
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gieo Quẻ — Kinh Dịch &amp; Tử Vi Bát Tự</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
     .home-origin-btn{
     position:relative;
@@ -25,7 +24,7 @@
     color:#f7eed7;
     cursor:pointer;
 
-    font-family:'Be Vietnam Pro',sans-serif;
+    font-family:'Mulish',sans-serif;
 
     box-shadow:
         0 10px 24px rgba(156,42,37,.28),
@@ -94,7 +93,7 @@
 .btn-text strong{
     font-size:15px;
     font-weight:700;
-    font-family:'Cormorant Garamond',serif;
+    font-family:'Lora',serif;
     letter-spacing:.05em;
 }
 
@@ -120,31 +119,37 @@
     }
 }
 :root{
-  --ink:#18120d;
-  --ink-soft:#3c3128;
-  --paper:#efe3c6;
-  --paper-deep:#e2d1a4;
-  --paper-line:#cdb885;
-  --vermilion:#9c2a25;
-  --vermilion-bright:#c0392b;
-  --gold:#a9832f;
-  --gold-soft:#c9a65c;
-  --shadow:rgba(24,18,13,.35);
+  --ink:#2a1d14;
+  --ink-soft:#5a4a37;
+  --paper:#fdf9ef;
+  --paper-deep:#fbf1da;
+  --paper-card:#ffffff;
+  --paper-line:#e8d9b5;
+  --vermilion:#c23c2f;
+  --vermilion-bright:#e2503f;
+  --gold:#b8903d;
+  --gold-soft:#e3c078;
+  --gold-pale:#f6e6bd;
+  --shadow:rgba(180,140,60,.16);
+  --shadow-soft:rgba(120,90,40,.10);
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
   background:var(--paper);
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(169,131,47,.08), transparent 40%),
-    radial-gradient(circle at 90% 85%, rgba(156,42,37,.07), transparent 45%);
+    radial-gradient(circle at 12% 8%, rgba(230,182,90,.16), transparent 42%),
+    radial-gradient(circle at 92% 6%, rgba(194,60,47,.09), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(230,182,90,.14), transparent 45%),
+    radial-gradient(circle at 8% 85%, rgba(194,60,47,.06), transparent 40%),
+    linear-gradient(180deg, #fffdf7 0%, #fdf9ef 40%, #fbf2dc 100%);
   color:var(--ink-soft);
-  font-family:'Be Vietnam Pro',sans-serif;
+  font-family:'Mulish',sans-serif;
   min-height:100vh;
   overflow-x:hidden;
 }
 ::selection{background:var(--vermilion); color:var(--paper);}
-.serif{font-family:'Cormorant Garamond',serif;}
+.serif{font-family:'Lora',serif;}
 .mono{font-family:'JetBrains Mono',monospace;}
 
 /* ---------- HEADER ---------- */
@@ -152,30 +157,32 @@ header.topbar{
   position:sticky; top:0; z-index:50;
   display:flex; align-items:center; justify-content:space-between;
   padding:16px clamp(16px,4vw,48px);
-  background:linear-gradient(180deg, var(--paper) 70%, transparent);
-  backdrop-filter:blur(6px);
+  background:linear-gradient(180deg, rgba(253,249,239,.97) 75%, rgba(253,249,239,.7));
+  backdrop-filter:blur(10px);
   border-bottom:1px solid var(--paper-line);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 10px 24px -18px rgba(150,110,40,.5);
 }
-.brand{display:flex; align-items:center; gap:10px; cursor:pointer;}
+.brand{display:flex; align-items:center; gap:11px; cursor:pointer;}
 .brand .seal{
-  width:38px;height:38px;border-radius:50%;
-  background:var(--ink);
-  color:var(--paper);
+  width:40px;height:40px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #4a3423, var(--ink) 72%);
+  color:var(--gold-pale);
   display:flex;align-items:center;justify-content:center;
-  font-size:19px; font-family:'Cormorant Garamond',serif;
-  border:2px solid var(--gold);
+  font-size:19px; font-family:'Lora',serif;
+  border:2px solid var(--gold-soft);
+  box-shadow:0 6px 14px rgba(160,120,40,.28), inset 0 1px 2px rgba(255,255,255,.25);
 }
 .brand h1{font-size:19px; letter-spacing:.14em; margin:0; font-weight:700; color:var(--ink);}
 .brand span{display:block; font-size:10px; letter-spacing:.28em; color:var(--vermilion); font-weight:600;}
 nav.pages{display:flex; gap:6px;}
 nav.pages button{
   background:transparent; border:1px solid transparent; cursor:pointer;
-  color:var(--ink-soft); font-family:'Be Vietnam Pro'; font-size:13px; font-weight:500;
+  color:var(--ink-soft); font-family:'Mulish'; font-size:13px; font-weight:500;
   padding:8px 16px; border-radius:999px; letter-spacing:.02em;
   transition:.25s;
 }
-nav.pages button:hover{border-color:var(--paper-line); background:var(--paper-deep);}
-nav.pages button.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+nav.pages button:hover{border-color:var(--gold-soft); background:var(--gold-pale); color:var(--ink);}
+nav.pages button.active{background:linear-gradient(135deg,#3a2a1c,var(--ink)); color:var(--gold-pale); border-color:var(--ink); box-shadow:0 6px 14px rgba(60,40,20,.25);}
 
 /* ---------- LAYOUT ---------- */
 .page{display:none; padding:0 clamp(16px,5vw,60px) 80px; max-width:1180px; margin:0 auto;}
@@ -189,7 +196,7 @@ nav.pages button.active{background:var(--ink); color:var(--paper); border-color:
   text-transform:uppercase; margin-bottom:18px;
 }
 .hero h2{
-  font-family:'Cormorant Garamond',serif; font-weight:700; font-style:italic;
+  font-family:'Lora',serif; font-weight:700; font-style:italic;
   font-size:clamp(42px,7vw,84px); line-height:1.02; margin:0 0 20px; color:var(--ink);
 }
 .hero h2 em{color:var(--vermilion); font-style:italic;}
@@ -203,72 +210,85 @@ nav.pages button.active{background:var(--ink); color:var(--paper); border-color:
 }
 @media(max-width:720px){ .gates{grid-template-columns:1fr;} }
 .gate{
-  position:relative; border-radius:6px; padding:38px 30px; cursor:pointer;
+  position:relative; border-radius:16px; padding:40px 32px; cursor:pointer;
   border:1px solid var(--paper-line);
-  background:var(--paper-deep);
+  background:linear-gradient(160deg, var(--paper-card) 0%, var(--paper-deep) 100%);
   overflow:hidden; text-align:left;
-  transition:transform .35s, box-shadow .35s;
+  box-shadow:0 14px 34px -20px rgba(140,100,40,.35), 0 1px 0 rgba(255,255,255,.7) inset;
+  transition:transform .35s, box-shadow .35s, border-color .35s;
 }
-.gate:hover{transform:translateY(-6px); box-shadow:0 22px 40px var(--shadow);}
+.gate::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, var(--vermilion), var(--gold-soft));
+  opacity:.85;
+}
+.gate:hover{transform:translateY(-8px); box-shadow:0 28px 48px -20px rgba(140,100,40,.45);}
 .gate .num{font-family:'JetBrains Mono'; font-size:12px; letter-spacing:.3em; color:var(--gold);}
-.gate h3{font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:700; margin:10px 0 12px; color:var(--ink);}
-.gate p{font-size:14.5px; line-height:1.65; opacity:.8; margin:0 0 22px;}
+.gate h3{font-family:'Lora',serif; font-size:36px; font-weight:700; margin:10px 0 12px; color:var(--ink);}
+.gate p{font-size:14.5px; line-height:1.65; opacity:.85; margin:0 0 22px;}
 .gate .sym{
-  position:absolute; right:-10px; bottom:-30px; font-size:150px; opacity:.08; color:var(--ink);
-  font-family:'Cormorant Garamond',serif; pointer-events:none;
+  position:absolute; right:-8px; bottom:-28px; font-size:150px; opacity:.07; color:var(--gold);
+  font-family:'Lora',serif; pointer-events:none;
 }
 .gate .cta{
   display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600;
   color:var(--vermilion); letter-spacing:.03em;
 }
-.gate.iching{border-color:var(--vermilion);}
-.gate.tuvi{border-color:var(--ink);}
+.gate.iching:hover{border-color:var(--vermilion);}
+.gate.tuvi:hover{border-color:var(--gold);}
 .gate.iching .cta::after, .gate.tuvi .cta::after{content:'→'; transition:transform .3s;}
 .gate:hover .cta::after{transform:translateX(6px);}
 
-.footnote{margin-top:70px; text-align:center; font-size:12px; color:var(--ink-soft); opacity:.55; letter-spacing:.03em;}
+.footnote{margin-top:70px; text-align:center; font-size:12px; color:var(--ink-soft); opacity:.6; letter-spacing:.03em;}
 
 /* ---------- BACK NAV ---------- */
 .subnav{display:flex; align-items:center; gap:14px; padding:28px 0 10px;}
 .subnav button.back{
-  background:none; border:1px solid var(--paper-line); color:var(--ink-soft);
-  padding:7px 14px; border-radius:999px; cursor:pointer; font-size:13px; font-family:'Be Vietnam Pro';
+  background:var(--paper-card); border:1px solid var(--paper-line); color:var(--ink-soft);
+  padding:7px 14px; border-radius:999px; cursor:pointer; font-size:13px; font-family:'Mulish';
+  transition:.2s;
 }
-.subnav button.back:hover{background:var(--paper-deep);}
-.section-title{font-family:'Cormorant Garamond',serif; font-weight:700; font-style:italic; font-size:clamp(30px,4vw,46px); color:var(--ink); margin:6px 0 6px;}
+.subnav button.back:hover{background:var(--gold-pale); border-color:var(--gold-soft); color:var(--ink);}
+.section-title{font-family:'Lora',serif; font-weight:700; font-style:italic; font-size:clamp(30px,4vw,46px); color:var(--ink); margin:6px 0 6px;}
 .section-sub{font-size:14.5px; opacity:.75; max-width:560px; line-height:1.6; margin-bottom:30px;}
 
 /* ---------- ICHING: ASPECT SELECT ---------- */
 .aspects{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px;}
 @media(max-width:720px){ .aspects{grid-template-columns:repeat(2,1fr);} }
 .aspect-chip{
-  border:1px solid var(--paper-line); background:var(--paper-deep); border-radius:8px;
+  border:1px solid var(--paper-line); background:var(--paper-card); border-radius:12px;
   padding:20px 14px; text-align:center; cursor:pointer; transition:.25s;
+  box-shadow:0 8px 18px -14px rgba(140,100,40,.4);
 }
-.aspect-chip:hover{border-color:var(--vermilion); transform:translateY(-3px);}
-.aspect-chip.selected{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+.aspect-chip:hover{border-color:var(--vermilion); transform:translateY(-3px); box-shadow:0 14px 24px -14px rgba(194,60,47,.3);}
+.aspect-chip.selected{background:linear-gradient(150deg,#3a2a1c,var(--ink)); border-color:var(--ink); color:var(--gold-pale); box-shadow:0 14px 26px -14px rgba(60,40,20,.5);}
 .aspect-chip .ic{font-size:22px; display:block; margin-bottom:8px; color:var(--vermilion);}
 .aspect-chip.selected .ic{color:var(--gold-soft);}
 .aspect-chip .lb{font-size:13.5px; font-weight:600;}
 
 .proceed-wrap{text-align:center; margin:36px 0 10px;}
 .btn-main{
-  background:var(--vermilion); color:var(--paper); border:none; padding:15px 40px; border-radius:999px;
+  background:linear-gradient(135deg,var(--vermilion-bright),var(--vermilion)); color:#fff8ee; border:none; padding:15px 40px; border-radius:999px;
   font-size:14.5px; font-weight:600; letter-spacing:.05em; cursor:pointer; transition:.25s;
-  box-shadow:0 10px 26px rgba(156,42,37,.35);
+  box-shadow:0 12px 28px -8px rgba(194,60,47,.5), inset 0 1px 0 rgba(255,255,255,.25);
 }
-.btn-main:hover{background:var(--vermilion-bright); transform:translateY(-2px);}
-.btn-main:disabled{opacity:.4; cursor:not-allowed; box-shadow:none;}
+.btn-main:hover{background:linear-gradient(135deg,#ef5c49,var(--vermilion-bright)); transform:translateY(-2px); box-shadow:0 16px 32px -8px rgba(194,60,47,.6);}
+.btn-main:disabled{opacity:.35; cursor:not-allowed; box-shadow:none; transform:none;}
 .btn-ghost{
-  background:transparent; border:1px solid var(--ink); color:var(--ink); padding:13px 32px; border-radius:999px;
-  font-size:13.5px; font-weight:600; cursor:pointer;
+  background:var(--paper-card); border:1.5px solid var(--gold); color:var(--ink); padding:12.5px 32px; border-radius:999px;
+  font-size:13.5px; font-weight:600; cursor:pointer; transition:.25s;
 }
+.btn-ghost:hover{background:var(--gold-pale); transform:translateY(-2px);}
 
 /* ---------- REEL ---------- */
 .reel-stage{
-  position:relative; margin:40px 0; padding:30px 0;
-  background:var(--ink); border-radius:14px; overflow:hidden;
-  border:1px solid var(--gold);
+  position:relative; margin:40px 0; padding:32px 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(230,182,90,.35), transparent 60%),
+    linear-gradient(160deg, #fffaf0 0%, var(--gold-pale) 100%);
+  border-radius:18px; overflow:hidden;
+  border:1px solid var(--gold-soft);
+  box-shadow:0 20px 44px -20px rgba(150,110,40,.4), inset 0 1px 0 rgba(255,255,255,.8);
 }
 .reel-mask{
   position:relative; height:180px; overflow:hidden;
@@ -283,11 +303,11 @@ nav.pages button.active{background:var(--ink); color:var(--paper); border-color:
 .reel-track.idle{animation:idleSpin 14s linear infinite;}
 @keyframes idleSpin{ from{transform:translateX(0);} to{transform:translateX(-2100px);} }
 .card{
-  flex:0 0 auto; width:96px; height:140px; border-radius:8px;
-  background:linear-gradient(160deg, var(--paper) 0%, var(--paper-deep) 100%);
+  flex:0 0 auto; width:96px; height:140px; border-radius:10px;
+  background:linear-gradient(160deg, #ffffff 0%, var(--paper-deep) 100%);
   border:1px solid var(--gold-soft);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  color:var(--ink); box-shadow:0 6px 16px rgba(0,0,0,.4);
+  color:var(--ink); box-shadow:0 8px 18px -6px rgba(150,110,40,.35);
 }
 .card .trig{font-size:26px; line-height:1; letter-spacing:2px; color:var(--vermilion);}
 .card .trig.small{font-size:20px; margin-top:2px; color:var(--ink-soft);}
@@ -299,30 +319,36 @@ nav.pages button.active{background:var(--ink); color:var(--paper); border-color:
 .marker::before, .marker::after{content:''; position:absolute; left:50%; width:0;height:0; transform:translateX(-50%);}
 .marker::before{top:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:10px solid var(--vermilion-bright);}
 .marker::after{bottom:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:10px solid var(--vermilion-bright);}
-.reel-caption{text-align:center; color:var(--paper); font-size:12px; letter-spacing:.2em; margin-top:16px; opacity:.6; font-family:'JetBrains Mono';}
+.reel-caption{text-align:center; color:var(--ink-soft); font-size:12px; letter-spacing:.2em; margin-top:16px; opacity:.65; font-family:'JetBrains Mono';}
 
 /* ---------- RESULT ---------- */
 .result{
-  border:1px solid var(--paper-line); border-radius:14px; padding:clamp(24px,5vw,50px);
-  background:var(--paper-deep); margin-top:20px; position:relative; overflow:hidden;
+  border:1px solid var(--paper-line); border-radius:18px; padding:clamp(24px,5vw,50px);
+  background:linear-gradient(165deg, var(--paper-card) 0%, var(--paper-deep) 100%);
+  margin-top:20px; position:relative; overflow:hidden;
+  box-shadow:0 24px 50px -26px rgba(150,110,40,.4), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.result::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, var(--vermilion), var(--gold-soft));
 }
 .result .bigsym{
-  position:absolute; right:24px; top:10px; font-size:130px; color:var(--ink); opacity:.06; font-family:'Cormorant Garamond';
+  position:absolute; right:24px; top:16px; font-size:130px; color:var(--gold); opacity:.09; font-family:'Lora';
 }
 .result-head{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap;}
 .result-badge{
   display:inline-block; padding:5px 14px; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:.08em;
-  margin-bottom:14px;
+  margin-bottom:14px; box-shadow:0 4px 10px -2px rgba(0,0,0,.15);
 }
-.badge-daicat{background:var(--vermilion); color:var(--paper);}
-.badge-cat{background:var(--gold); color:var(--ink);}
+.badge-daicat{background:linear-gradient(135deg,var(--vermilion-bright),var(--vermilion)); color:#fff8ee;}
+.badge-cat{background:linear-gradient(135deg,var(--gold-soft),var(--gold)); color:#2a1d10;}
 .badge-binh{background:var(--paper-line); color:var(--ink);}
-.badge-hung{background:var(--ink); color:var(--paper);}
-.result h3{font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:clamp(28px,4vw,42px); margin:0 0 6px; color:var(--ink);}
+.badge-hung{background:linear-gradient(135deg,#4a3423,var(--ink)); color:var(--gold-pale);}
+.result h3{font-family:'Lora',serif; font-style:italic; font-weight:700; font-size:clamp(28px,4vw,42px); margin:0 0 6px; color:var(--ink);}
 .result .trieu{font-size:15px; color:var(--vermilion); font-weight:600; margin-bottom:4px;}
 .result .meta{font-size:12.5px; opacity:.7; margin-bottom:20px; font-family:'JetBrains Mono';}
 .result .trigrams{
-  display:flex; flex-direction:column; align-items:center; gap:2px; font-size:34px; color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; gap:2px; font-size:34px; color:var(--vermilion);
   border-left:2px solid var(--gold); padding-left:22px; min-width:80px;
 }
 .result-body{margin-top:22px; border-top:1px dashed var(--paper-line); padding-top:22px;}
@@ -332,39 +358,74 @@ nav.pages button.active{background:var(--ink); color:var(--paper); border-color:
 
 /* ---------- TU VI FORM ---------- */
 .form-card{
-  border:1px solid var(--paper-line); background:var(--paper-deep); border-radius:14px;
+  border:1px solid var(--paper-line);
+  background:linear-gradient(165deg, var(--paper-card) 0%, var(--paper-deep) 100%);
+  border-radius:18px;
   padding:clamp(24px,5vw,44px); margin-top:10px;
+  box-shadow:0 20px 44px -26px rgba(150,110,40,.4), inset 0 1px 0 rgba(255,255,255,.8);
 }
 .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr;}}
 .field{display:flex; flex-direction:column; gap:7px;}
 .field label{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;}
 .field input, .field select{
-  padding:12px 14px; border-radius:8px; border:1px solid var(--paper-line); background:var(--paper);
-  font-family:'Be Vietnam Pro'; font-size:14.5px; color:var(--ink); outline:none;
+  padding:12px 14px; border-radius:9px; border:1px solid var(--paper-line); background:var(--paper-card);
+  font-family:'Mulish'; font-size:14.5px; color:var(--ink); outline:none; transition:.2s;
 }
-.field input:focus, .field select:focus{border-color:var(--vermilion);}
+.field input:focus, .field select:focus{border-color:var(--vermilion); box-shadow:0 0 0 3px rgba(194,60,47,.12);}
 .gender-toggle{display:flex; gap:10px;}
 .gender-toggle button{
-  flex:1; padding:11px; border-radius:8px; border:1px solid var(--paper-line); background:var(--paper);
-  cursor:pointer; font-size:13.5px; font-weight:600; color:var(--ink-soft);
+  flex:1; padding:11px; border-radius:9px; border:1px solid var(--paper-line); background:var(--paper-card);
+  cursor:pointer; font-size:13.5px; font-weight:600; color:var(--ink-soft); transition:.2s;
 }
-.gender-toggle button.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.gender-toggle button.active{background:linear-gradient(135deg,#3a2a1c,var(--ink)); color:var(--gold-pale); border-color:var(--ink);}
 .form-actions{text-align:center; margin-top:30px;}
 
 /* ---------- TU VI RESULT ---------- */
 .tv-header{text-align:center; padding:20px 0 10px;}
-.tv-header .menh{font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:clamp(30px,5vw,50px); color:var(--vermilion);}
+.tv-header .menh{font-family:'Lora',serif; font-style:italic; font-weight:700; font-size:clamp(30px,5vw,50px); color:var(--vermilion);}
 .tv-header .sub{font-size:13px; opacity:.7;}
+.numeral-wrap{
+  display:inline-flex; align-items:center; gap:16px; margin-top:24px; padding:14px 26px 14px 14px;
+  border:1px solid var(--gold-soft); border-radius:999px;
+  background:linear-gradient(135deg, var(--paper-card), var(--gold-pale));
+  box-shadow:0 12px 26px -16px rgba(150,110,40,.45);
+}
+.numeral-badge{
+  width:54px; height:54px; border-radius:50%; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 32% 28%, #4a3423, var(--ink) 75%);
+  color:var(--gold-pale); border:2px solid var(--gold-soft);
+  font-family:'Lora',serif; font-weight:700; font-style:italic; font-size:22px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.25);
+}
+.numeral-label{text-align:left;}
+.numeral-eyebrow{font-family:'JetBrains Mono'; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--vermilion); font-weight:600;}
+.numeral-title{font-family:'Lora',serif; font-weight:700; font-size:17px; color:var(--ink); margin-top:2px;}
+.tv-block.numeral-block{
+  border-color:var(--gold-soft);
+  background:linear-gradient(165deg,#fffaf0,var(--gold-pale));
+}
+.tv-block.numeral-block h4{color:var(--vermilion);}
+@media(max-width:520px){
+  .numeral-wrap{flex-direction:column; text-align:center; padding:18px 24px;}
+  .numeral-label{text-align:center;}
+}
 .pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:26px 0 10px;}
 @media(max-width:640px){.pillars{grid-template-columns:repeat(2,1fr);}}
 .pillar{
-  border:1px solid var(--paper-line); border-radius:10px; padding:16px 8px; text-align:center; background:var(--paper);
+  border:1px solid var(--paper-line); border-radius:12px; padding:16px 8px; text-align:center;
+  background:linear-gradient(165deg,#ffffff,var(--paper-deep));
+  box-shadow:0 10px 22px -16px rgba(150,110,40,.4);
 }
 .pillar .lb{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--vermilion); font-weight:700;}
-.pillar .val{font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; margin-top:6px; color:var(--ink);}
+.pillar .val{font-family:'Lora',serif; font-size:22px; font-weight:700; margin-top:6px; color:var(--ink);}
 .tv-sections{margin-top:30px; display:flex; flex-direction:column; gap:18px;}
-.tv-block{border:1px solid var(--paper-line); border-radius:10px; padding:20px 24px; background:var(--paper);}
+.tv-block{
+  border:1px solid var(--paper-line); border-radius:12px; padding:20px 24px;
+  background:linear-gradient(165deg,#ffffff,var(--paper-deep));
+  box-shadow:0 10px 22px -18px rgba(150,110,40,.35);
+}
 .tv-block h4{margin:0 0 8px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--vermilion);}
 .tv-block p{margin:0; font-size:14.5px; line-height:1.75; color:var(--ink-soft);}
 .disclaimer{margin-top:30px; font-size:12px; opacity:.6; text-align:center; line-height:1.6;}
@@ -824,6 +885,30 @@ const MENH_SUCKHOE={
  Mộc:"gan và mật", Hỏa:"tim mạch và hệ tuần hoàn", Thổ:"tỳ vị, dạ dày và hệ tiêu hóa",
  Kim:"phổi và đường hô hấp", Thủy:"thận và hệ bài tiết"
 };
+
+/* ---------- Chỉ số Thần Số Học (numerology life-path number) ---------- */
+const LIFE_NUMBERS={
+ 1:{title:"Số 1 — Người Khai Sáng", desc:"mang năng lượng của người tiên phong: độc lập, giàu ý chí và luôn muốn dẫn đầu. Bạn có bản năng lãnh đạo tự nhiên, thích tự mình vạch đường đi thay vì đi theo lối mòn có sẵn. Điểm cần lưu ý là đôi khi quá cố chấp hoặc nóng vội, nên học cách lắng nghe người xung quanh nhiều hơn."},
+ 2:{title:"Số 2 — Người Hòa Hợp", desc:"tinh tế, nhạy cảm và giỏi kết nối, luôn là cầu nối giúp các mối quan hệ trở nên hài hòa. Bạn hợp làm việc nhóm hơn là đơn độc, có trực giác tốt trong việc thấu hiểu cảm xúc người khác. Cần tránh xu hướng phụ thuộc cảm xúc quá nhiều vào người khác."},
+ 3:{title:"Số 3 — Người Sáng Tạo", desc:"tràn đầy năng lượng nghệ thuật, hoạt ngôn và có khả năng truyền cảm hứng cho những người xung quanh. Bạn thường tỏa sáng ở những lĩnh vực cần sự biểu đạt như nghệ thuật, truyền thông, giao tiếp. Điểm cần cân bằng là sự tản mạn, thiếu kiên trì khi theo đuổi mục tiêu dài hạn."},
+ 4:{title:"Số 4 — Người Kiến Tạo", desc:"thực tế, kỷ luật và đáng tin cậy, luôn xây dựng nền móng vững chắc cho mọi việc mình làm. Bạn coi trọng sự ổn định, làm việc có phương pháp và ít khi bỏ cuộc giữa chừng. Cần chú ý để không trở nên quá cứng nhắc hay ngại thay đổi."},
+ 5:{title:"Số 5 — Người Tự Do", desc:"ham thích khám phá, linh hoạt và không ngừng tìm kiếm những trải nghiệm mới mẻ trong cuộc sống. Bạn thích nghi nhanh với hoàn cảnh, tràn đầy năng lượng và luôn hướng về phía trước. Nên rèn thêm tính kiên định để tránh cảm giác chông chênh, thiếu định hướng."},
+ 6:{title:"Số 6 — Người Vun Đắp", desc:"giàu lòng trắc ẩn, có trách nhiệm và luôn đặt gia đình, người thân lên hàng đầu. Bạn có khả năng chăm sóc, cân bằng và mang lại cảm giác an toàn cho những người xung quanh. Cần lưu ý không hy sinh bản thân quá mức vì người khác."},
+ 7:{title:"Số 7 — Người Chiêm Nghiệm", desc:"sâu sắc, thích phân tích và luôn tìm kiếm những chân lý ẩn sau bề mặt sự việc. Bạn có đời sống nội tâm phong phú, thiên về tri thức, tâm linh và triết học. Nên cởi mở chia sẻ nhiều hơn để tránh rơi vào trạng thái cô lập, khép kín."},
+ 8:{title:"Số 8 — Người Kiến Lập", desc:"có tầm nhìn xa về tài chính và quyền lực, khả năng tổ chức và điều hành công việc quy mô lớn. Bạn hướng đến thành công vật chất rõ ràng, có tố chất của người quản lý, doanh nhân. Cần cân bằng giữa tham vọng sự nghiệp và đời sống tinh thần, tình cảm."},
+ 9:{title:"Số 9 — Người Vị Tha", desc:"mang tầm nhìn nhân văn, giàu lòng bao dung và luôn hướng đến những giá trị lớn lao hơn bản thân mình. Bạn dễ đồng cảm, có khả năng truyền cảm hứng và thường được tin tưởng như một người dẫn dắt tinh thần. Nên học cách buông bỏ những điều không thể thay đổi để giữ sự thanh thản."},
+ 11:{title:"Số 11 — Bậc Thầy Trực Giác", desc:"là số chủ đạo mang năng lượng đặc biệt: trực giác nhạy bén, giàu cảm hứng và có khả năng truyền năng lượng tích cực cho người khác. Bạn thường nhìn thấy những điều người khác bỏ lỡ, nhưng cũng dễ nhạy cảm quá mức trước áp lực. Nên rèn sự vững vàng nội tâm để phát huy trọn vẹn thiên phú của mình."},
+ 22:{title:"Số 22 — Bậc Thầy Kiến Thiết", desc:"là số chủ đạo của người có khả năng biến những ước mơ lớn thành hiện thực cụ thể. Bạn hội tụ cả tầm nhìn của số 4 và sự thực tế, có thể tạo ra ảnh hưởng lâu dài trên quy mô lớn. Thách thức là học cách không tự đặt áp lực quá lớn lên chính mình."},
+ 33:{title:"Số 33 — Bậc Thầy Yêu Thương", desc:"là số chủ đạo hiếm gặp, tượng trưng cho lòng vị tha và khả năng chữa lành cho những người xung quanh. Bạn đặt sự phụng sự và yêu thương lên hàng đầu, thường được xem như chỗ dựa tinh thần cho tập thể. Cần biết giữ ranh giới để không kiệt sức vì cho đi quá nhiều."}
+};
+function lifePathNumber(y,m,d){
+  const digits=(''+y+m+d).split('').map(Number);
+  let sum=digits.reduce((a,b)=>a+b,0);
+  while(sum>9 && sum!==11 && sum!==22 && sum!==33){
+    sum=(''+sum).split('').map(Number).reduce((a,b)=>a+b,0);
+  }
+  return sum;
+}
 const CUTOFFS={
  1:{day:6, before:0, after:1}, 2:{day:4, before:1, after:2}, 3:{day:6, before:2, after:3},
  4:{day:5, before:3, after:4}, 5:{day:6, before:4, after:5}, 6:{day:6, before:5, after:6},
@@ -900,11 +985,21 @@ function computeBaTu(){
   const name=document.getElementById('tv-name').value.trim();
   const hoten = name ? name : 'Bạn';
 
+  const lifeNum=lifePathNumber(y,m,d);
+  const numInfo=LIFE_NUMBERS[lifeNum];
+
   const html=`
   <div class="tv-header">
     <div class="sub">BẢN MỆNH NẠP ÂM CỦA ${hoten.toUpperCase()}</div>
     <div class="menh">${nayin.n}</div>
     <div class="sub">Ngũ hành bản mệnh: ${nayin.e} · Nhật chủ: ${STEMS[dayStemIdx]} (${dayElement}) — biểu tượng ${dayInfo.arche}</div>
+    <div class="numeral-wrap">
+      <div class="numeral-badge">${lifeNum}</div>
+      <div class="numeral-label">
+        <div class="numeral-eyebrow">Chỉ Số Thần Số Học Riêng Của Bạn</div>
+        <div class="numeral-title">${numInfo.title}</div>
+      </div>
+    </div>
   </div>
   <div class="pillars">
     <div class="pillar"><div class="lb">Trụ Năm</div><div class="val">${yearPillar}</div></div>
@@ -913,6 +1008,10 @@ function computeBaTu(){
     <div class="pillar"><div class="lb">Trụ Giờ</div><div class="val">${hourPillar}</div></div>
   </div>
   <div class="tv-sections">
+    <div class="tv-block numeral-block">
+      <h4>Mệnh Số Chiêm Tinh — ${numInfo.title}</h4>
+      <p>Từ ngày sinh dương lịch của bạn, thần số học rút ra một con số chủ đạo riêng biệt là <strong>${lifeNum}</strong>. Đây là con số ${numInfo.desc}</p>
+    </div>
     <div class="tv-block">
       <h4>Bản Mệnh &amp; Nhật Chủ</h4>
       <p>Trụ năm sinh cho ra bản mệnh nạp âm <strong>${nayin.n}</strong>, thuộc hành <strong>${nayin.e}</strong>. Ngày sinh mang thiên can <strong>${STEMS[dayStemIdx]}</strong> hành ${dayElement}, ví như ${dayInfo.arche} — người mang nhật chủ này thường ${dayInfo.desc}. Xét quan hệ giữa nhật chủ và bản mệnh: ${relation}.</p>
