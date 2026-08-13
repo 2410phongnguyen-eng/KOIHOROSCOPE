@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gieo Quẻ — Kinh Dịch &amp; Tử Vi Bát Tự</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
     .home-origin-btn{
     position:relative;
@@ -196,10 +196,11 @@ nav.pages button.active{background:linear-gradient(135deg,#3a2a1c,var(--ink)); c
   text-transform:uppercase; margin-bottom:18px;
 }
 .hero h2{
-  font-family:'Lora',serif; font-weight:700; font-style:italic;
-  font-size:clamp(42px,7vw,84px); line-height:1.02; margin:0 0 20px; color:var(--ink);
+  font-family:'Playfair Display',serif; font-weight:700; font-style:italic;
+  font-size:clamp(42px,7vw,84px); line-height:1.04; margin:0 0 20px; color:var(--ink);
+  letter-spacing:-.01em;
 }
-.hero h2 em{color:var(--vermilion); font-style:italic;}
+.hero h2 em{color:var(--vermilion); font-style:italic; position:relative;}
 .hero p.lead{max-width:560px; margin:0 auto; font-size:16px; line-height:1.7; color:var(--ink-soft); opacity:.85;}
 .brush{
   width:120px; height:6px; margin:26px auto; border-radius:3px;
@@ -413,6 +414,55 @@ nav.pages button.active{background:linear-gradient(135deg,#3a2a1c,var(--ink)); c
 }
 .pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:26px 0 10px;}
 @media(max-width:640px){.pillars{grid-template-columns:repeat(2,1fr);}}
+
+/* ---------- LÁ SỐ TỬ VI 12 CUNG ---------- */
+.chart-card{
+  margin:30px 0 4px; border:1px solid var(--paper-line); border-radius:16px;
+  padding:clamp(20px,4vw,32px);
+  background:linear-gradient(165deg,#fffaf0,var(--paper-deep));
+  box-shadow:0 18px 40px -26px rgba(150,110,40,.4), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.chart-card-head{text-align:center; margin-bottom:20px;}
+.chart-card-title{font-family:'Lora',serif; font-style:italic; font-weight:700; font-size:clamp(20px,3vw,26px); color:var(--ink);}
+.chart-card-sub{font-size:12.5px; color:var(--ink-soft); opacity:.75; margin-top:4px;}
+.chart-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(4,minmax(78px,1fr));
+  gap:6px; max-width:520px; margin:0 auto;
+}
+.cung-cell{
+  position:relative; border:1px solid var(--paper-line); border-radius:8px; background:var(--paper-card);
+  padding:8px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  transition:.2s;
+}
+.cung-cell .cung-branch{font-family:'JetBrains Mono'; font-size:9.5px; letter-spacing:.1em; color:var(--gold); opacity:.85;}
+.cung-cell .cung-name{font-family:'Lora',serif; font-weight:600; font-size:13.5px; color:var(--ink-soft); margin-top:3px; line-height:1.2;}
+.cung-cell.is-menh{
+  background:linear-gradient(150deg,var(--vermilion-bright),var(--vermilion));
+  border-color:var(--vermilion);
+}
+.cung-cell.is-menh .cung-branch{color:var(--gold-pale); opacity:.9;}
+.cung-cell.is-menh .cung-name{color:#fff8ee;}
+.cung-cell.is-than{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold-soft) inset;}
+.cung-tag{
+  position:absolute; top:3px; right:4px; font-family:'JetBrains Mono'; font-size:7px; letter-spacing:.06em;
+  background:var(--gold); color:#2a1d10; padding:1px 4px; border-radius:4px; font-weight:700;
+}
+.cung-tag.alt{background:var(--ink); color:var(--gold-pale);}
+.chart-center{
+  grid-row:2/4; grid-column:2/4; border-radius:10px;
+  background:radial-gradient(circle at 32% 22%,#4a3423,var(--ink) 75%);
+  border:1px solid var(--gold-soft);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.15);
+}
+.chart-center-label{font-family:'JetBrains Mono'; font-size:9px; letter-spacing:.16em; color:var(--gold-soft);}
+.chart-center-star{font-family:'Lora',serif; font-style:italic; font-weight:700; font-size:clamp(19px,3vw,25px); color:var(--gold-pale); margin:6px 0 4px;}
+.chart-center-sub{font-size:10.5px; color:var(--paper-deep); opacity:.75; line-height:1.4;}
+@media(max-width:520px){
+  .chart-grid{grid-template-rows:repeat(4,minmax(62px,1fr));}
+  .cung-cell .cung-name{font-size:11.5px;}
+  .chart-center-star{font-size:17px;}
+}
 .pillar{
   border:1px solid var(--paper-line); border-radius:12px; padding:16px 8px; text-align:center;
   background:linear-gradient(165deg,#ffffff,var(--paper-deep));
@@ -909,6 +959,82 @@ function lifePathNumber(y,m,d){
   }
   return sum;
 }
+
+/* ---------- LÁ SỐ TỬ VI — 12 CUNG & SAO CHIẾU MỆNH RIÊNG ---------- */
+const CUNG_NAMES=["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc","Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
+const CUNG_DESC={
+ "Mệnh":"cốt cách, vận trình và cách bạn hiện diện trước cuộc đời",
+ "Phụ Mẫu":"duyên phận với cha mẹ, người lớn và bậc bề trên",
+ "Phúc Đức":"phúc phần, đời sống tinh thần và căn cơ để lại về sau",
+ "Điền Trạch":"nhà cửa, đất đai và nơi chốn an cư",
+ "Quan Lộc":"con đường công danh, sự nghiệp",
+ "Nô Bộc":"bạn bè, đồng nghiệp và các mối quan hệ xã giao",
+ "Thiên Di":"chuyện đi xa, thay đổi môi trường sống hoặc làm việc",
+ "Tật Ách":"sức khỏe và những điều cần phòng tránh",
+ "Tài Bạch":"tiền bạc, của cải và cách dòng tài lộc vận hành",
+ "Tử Tức":"con cái và chuyện truyền đời",
+ "Phu Thê":"hôn nhân, người bạn đời",
+ "Huynh Đệ":"anh chị em và các mối quan hệ đồng trang lứa"
+};
+/* Vị trí 12 cung cố định trên lá số theo Chi (Tý=0...Hợi=11), sắp theo bố cục truyền thống 4x4 */
+const CHART_LAYOUT=[
+ {branch:5, row:1, col:1},{branch:6, row:1, col:2},{branch:7, row:1, col:3},{branch:8, row:1, col:4},
+ {branch:9, row:2, col:4},{branch:10, row:3, col:4},{branch:11, row:4, col:4},
+ {branch:0, row:4, col:3},{branch:1, row:4, col:2},{branch:2, row:4, col:1},
+ {branch:3, row:3, col:1},{branch:4, row:2, col:1}
+];
+/* Cửu Diệu — sao bản mệnh cố định theo năm sinh & giới tính (văn hóa dân gian) */
+const NINE_STARS_NAM=["La Hầu","Thổ Tú","Thủy Diệu","Thái Bạch","Thái Dương","Vân Hớn","Kế Đô","Thái Âm","Mộc Đức"];
+const NINE_STARS_NU=["Kế Đô","Vân Hớn","Mộc Đức","Thái Âm","Thổ Tú","Thái Bạch","Thái Dương","La Hầu","Thủy Diệu"];
+const STAR_MEANING={
+ "La Hầu":"cảnh báo dễ gặp thị phi, tai tiếng hoặc chuyện bất ngờ; nên cẩn trọng lời ăn tiếng nói, giữ cái đầu lạnh khi quyết định.",
+ "Thổ Tú":"mang tính trầm ổn nhưng dễ trì trệ, hao tốn; cần kiên nhẫn, tránh nóng vội trong tài chính và công việc.",
+ "Thủy Diệu":"linh hoạt, có duyên giao tiếp nhưng dễ xáo trộn tình cảm; nên giữ sự nhất quán trong các mối quan hệ.",
+ "Thái Bạch":"liên quan đến tiền bạc, dễ có biến động thu chi; nên thận trọng khi ký kết, đầu tư hay cho vay mượn.",
+ "Thái Dương":"sáng sủa, vượng về danh tiếng và nam giới trong nhà; thuận lợi cho việc thể hiện năng lực trước đám đông.",
+ "Vân Hớn":"dễ nóng nảy, va chạm hoặc tai nạn nhỏ; nên giữ bình tĩnh, hạn chế tranh cãi không cần thiết.",
+ "Kế Đô":"biến động bất ngờ, cần đề phòng khẩu thiệt và những rắc rối đến từ người ngoài.",
+ "Thái Âm":"êm dịu, vượng về nữ giới trong nhà và đời sống nội tâm; thuận cho chuyện gia đạo, tình cảm.",
+ "Mộc Đức":"hiền hòa, nhiều may mắn và quý nhân trợ giúp; là sao tốt lành trong Cửu Diệu."
+};
+
+function computeTuViChart(y,m,d,hourBranchIdx,genderNam){
+  const monthChiIdx=mod(m+1,12); // cung tháng, tính thuận từ Dần (idx2) tại tháng 1
+  const menhIdx=mod(monthChiIdx-hourBranchIdx,12); // đếm nghịch theo giờ sinh
+  const thanIdx=mod(monthChiIdx+hourBranchIdx,12); // đếm thuận theo giờ sinh
+  const starArr= genderNam ? NINE_STARS_NAM : NINE_STARS_NU;
+  const starIdx=mod(y-1,9);
+  const star=starArr[starIdx];
+  return {menhIdx, thanIdx, star};
+}
+function cungNameAt(branchIdx, menhIdx){
+  return CUNG_NAMES[mod(menhIdx-branchIdx,12)];
+}
+function buildTuViChartHTML(chart){
+  const cells=CHART_LAYOUT.map(pos=>{
+    const cungName=cungNameAt(pos.branch, chart.menhIdx);
+    const isMenh = pos.branch===chart.menhIdx;
+    const isThan = pos.branch===chart.thanIdx;
+    let tag='';
+    if(isMenh && isThan) tag='<span class="cung-tag">MỆNH · THÂN</span>';
+    else if(isMenh) tag='<span class="cung-tag">MỆNH</span>';
+    else if(isThan) tag='<span class="cung-tag alt">THÂN</span>';
+    return `<div class="cung-cell${isMenh?' is-menh':''}${isThan&&!isMenh?' is-than':''}" style="grid-row:${pos.row};grid-column:${pos.col};">
+      <div class="cung-branch">${BRANCHES[pos.branch]}</div>
+      <div class="cung-name">${cungName}</div>
+      ${tag}
+    </div>`;
+  }).join('');
+  return `<div class="chart-grid">
+    ${cells}
+    <div class="chart-center">
+      <div class="chart-center-label">SAO BẢN MỆNH</div>
+      <div class="chart-center-star">${chart.star}</div>
+      <div class="chart-center-sub">Cung Mệnh tại ${BRANCHES[chart.menhIdx]} · Cung Thân tại ${BRANCHES[chart.thanIdx]}</div>
+    </div>
+  </div>`;
+}
+
 const CUTOFFS={
  1:{day:6, before:0, after:1}, 2:{day:4, before:1, after:2}, 3:{day:6, before:2, after:3},
  4:{day:5, before:3, after:4}, 5:{day:6, before:4, after:5}, 6:{day:6, before:5, after:6},
@@ -987,6 +1113,9 @@ function computeBaTu(){
 
   const lifeNum=lifePathNumber(y,m,d);
   const numInfo=LIFE_NUMBERS[lifeNum];
+  const chart=computeTuViChart(y,m,d,hourBranchIdx,gender==='nam');
+  const chartHTML=buildTuViChartHTML(chart);
+  const menhCungLabel=CUNG_NAMES[0];
 
   const html=`
   <div class="tv-header">
@@ -1007,10 +1136,21 @@ function computeBaTu(){
     <div class="pillar"><div class="lb">Trụ Ngày</div><div class="val">${dayPillar}</div></div>
     <div class="pillar"><div class="lb">Trụ Giờ</div><div class="val">${hourPillar}</div></div>
   </div>
+  <div class="chart-card">
+    <div class="chart-card-head">
+      <div class="chart-card-title">Lá Số Tử Vi Riêng Của ${hoten}</div>
+      <div class="chart-card-sub">An theo tháng và giờ sinh · Cung Mệnh an tại <strong>${BRANCHES[chart.menhIdx]}</strong></div>
+    </div>
+    ${chartHTML}
+  </div>
   <div class="tv-sections">
     <div class="tv-block numeral-block">
       <h4>Mệnh Số Chiêm Tinh — ${numInfo.title}</h4>
       <p>Từ ngày sinh dương lịch của bạn, thần số học rút ra một con số chủ đạo riêng biệt là <strong>${lifeNum}</strong>. Đây là con số ${numInfo.desc}</p>
+    </div>
+    <div class="tv-block">
+      <h4>Lá Số &amp; Sao Chiếu Mệnh</h4>
+      <p>Lá số tử vi của bạn an Cung Mệnh tại chi <strong>${BRANCHES[chart.menhIdx]}</strong> và Cung Thân tại chi <strong>${BRANCHES[chart.thanIdx]}</strong>, mỗi cung trong 12 cung xoay quanh đó mang một ý nghĩa riêng — chẳng hạn Cung Mệnh nói về ${CUNG_DESC["Mệnh"]}, còn cung đối xung là Thiên Di nói về ${CUNG_DESC["Thiên Di"]}. Theo Cửu Diệu dân gian, sao chiếu mệnh của bạn là <strong>${chart.star}</strong>: sao này ${STAR_MEANING[chart.star]}</p>
     </div>
     <div class="tv-block">
       <h4>Bản Mệnh &amp; Nhật Chủ</h4>
@@ -1037,7 +1177,7 @@ function computeBaTu(){
       <p>Tứ trụ ${yearPillar} — ${monthPillar} — ${dayPillar} — ${hourPillar} phác họa một người mang cốt cách ${dayInfo.arche}. Điều cốt lõi là phát huy thế mạnh ${dayInfo.desc.split(',')[0]}, đồng thời chủ động khắc phục điểm còn hạn chế đã nêu ở trên. Vận mệnh không phải điều đã định sẵn tuyệt đối, mà là nền tảng để mỗi người chủ động lựa chọn cách sống và hành xử của riêng mình.</p>
     </div>
   </div>
-  <div class="disclaimer">Bát Tự tính theo phương pháp truyền thống được đơn giản hóa cho mục đích tham khảo, chiêm nghiệm văn hóa. Không thay thế cho luận giải chuyên sâu hoặc lời khuyên chuyên môn.</div>
+  <div class="disclaimer">Bát Tự, lá số Tử Vi 12 cung và sao chiếu mệnh được tính theo phương pháp truyền thống đơn giản hóa cho mục đích tham khảo, chiêm nghiệm văn hóa dân gian. Không thay thế cho luận giải chuyên sâu bởi người có chuyên môn hoặc lời khuyên chuyên môn.</div>
   `;
   document.getElementById('tuvi-result').innerHTML=html;
   document.getElementById('tuvi-result').scrollIntoView({behavior:'smooth', block:'start'});
